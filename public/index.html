@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recorridos Turísticos · Panel de administración</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <div class="encabezado__contenido">
+      <svg class="encabezado__icono" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M24 9 L29 24 L24 39 L19 24 Z" fill="currentColor" opacity=".9"/>
+        <circle cx="24" cy="24" r="3" fill="#0e5e6f"/>
+      </svg>
+      <div>
+        <!-- Cambia aquí el nombre de tu empresa -->
+        <h1 class="encabezado__titulo">Recorridos Turísticos</h1>
+        <p class="encabezado__subtitulo">Panel de administración del catálogo de recorridos</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- Totales (reto adicional) -->
+    <section class="resumen" aria-label="Resumen del catálogo">
+      <article class="dato">
+        <span class="dato__valor" id="total-recorridos">0</span>
+        <span class="dato__etiqueta">Recorridos registrados</span>
+      </article>
+      <article class="dato">
+        <span class="dato__valor" id="total-disponibles">0</span>
+        <span class="dato__etiqueta">Lugares disponibles</span>
+      </article>
+      <article class="dato">
+        <span class="dato__valor" id="total-reservados">0</span>
+        <span class="dato__etiqueta">Lugares reservados</span>
+      </article>
+    </section>
+
+    <div class="distribucion">
+
+      <!-- Formulario para registrar y modificar -->
+      <section class="tarjeta" id="panel-formulario">
+        <h2 class="tarjeta__titulo" id="titulo-formulario">Registrar recorrido</h2>
+
+        <form id="formulario" novalidate>
+          <input type="hidden" id="id">
+
+          <div class="rejilla-formulario">
+            <div class="campo campo--ancho">
+              <label for="nombre">Nombre del recorrido</label>
+              <input type="text" id="nombre" maxlength="150" placeholder="Ej. Tour por el Centro Histórico">
+              <small class="campo__error" data-error="nombre"></small>
+            </div>
+
+            <div class="campo">
+              <label for="destino">Destino</label>
+              <input type="text" id="destino" maxlength="100" placeholder="Ej. Ciudad de México">
+              <small class="campo__error" data-error="destino"></small>
+            </div>
+
+            <div class="campo">
+              <label for="guia">Guía responsable</label>
+              <input type="text" id="guia" maxlength="100" placeholder="Ej. Laura Méndez">
+              <small class="campo__error" data-error="guia"></small>
+            </div>
+
+            <div class="campo">
+              <label for="duracion">Duración (horas)</label>
+              <input type="number" id="duracion" min="1" max="240" step="1" placeholder="Ej. 4">
+              <small class="campo__error" data-error="duracion"></small>
+            </div>
+
+            <div class="campo">
+              <label for="precio">Precio por persona (MXN)</label>
+              <input type="number" id="precio" min="0" step="0.01" placeholder="Ej. 850">
+              <small class="campo__error" data-error="precio"></small>
+            </div>
+
+            <div class="campo">
+              <label for="cupo">Lugares disponibles</label>
+              <input type="number" id="cupo" min="0" step="1" placeholder="Ej. 20">
+              <small class="campo__error" data-error="cupo"></small>
+            </div>
+
+            <div class="campo">
+              <label for="reservados">Lugares reservados</label>
+              <input type="number" id="reservados" min="0" step="1" value="0">
+              <small class="campo__error" data-error="reservados"></small>
+            </div>
+          </div>
+
+          <div class="acciones-formulario">
+            <button type="submit" class="boton boton--primario" id="boton-guardar">Guardar recorrido</button>
+            <button type="button" class="boton boton--secundario" id="boton-limpiar">Limpiar</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Consulta, búsqueda y tabla -->
+      <section class="tarjeta" id="panel-lista">
+        <h2 class="tarjeta__titulo">Catálogo de recorridos</h2>
+
+        <div class="herramientas">
+          <form class="buscador" id="form-buscar" novalidate>
+            <label for="buscar-id">Buscar por ID</label>
+            <div class="buscador__grupo">
+              <input type="number" id="buscar-id" min="1" step="1" placeholder="ID">
+              <button type="submit" class="boton boton--primario">Buscar</button>
+            </div>
+          </form>
+
+          <div class="filtros">
+            <label for="filtro-texto">Filtrar por nombre o destino</label>
+            <input type="search" id="filtro-texto" placeholder="Escribe para filtrar…">
+            <label class="casilla">
+              <input type="checkbox" id="filtro-disponibles">
+              Solo con lugares disponibles
+            </label>
+          </div>
+        </div>
+
+        <!-- Resultado de la búsqueda por ID -->
+        <div class="resultado" id="resultado-busqueda" hidden></div>
+
+        <div class="tabla-contenedor">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Destino</th>
+                <th>Guía</th>
+                <th class="num">Duración</th>
+                <th class="num">Precio</th>
+                <th class="num">Disponibles</th>
+                <th class="num">Reservados</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla">
+              <tr><td colspan="9" class="tabla__vacia">Cargando recorridos…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pie-tabla" id="pie-tabla"></p>
+      </section>
+    </div>
+  </main>
+
+  <!-- Mensajes de confirmación o error -->
+  <div class="mensaje" id="mensaje" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

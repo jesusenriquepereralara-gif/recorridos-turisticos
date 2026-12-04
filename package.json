@@ -1,0 +1,26 @@
+{
+  "name": "recorridos-turisticos",
+  "version": "1.0.0",
+  "description": "Sistema de gestión de recorridos turísticos con Node.js, Express y MySQL",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "pruebas": "node pruebas/pruebas-api.js"
+  },
+  "keywords": [
+    "express",
+    "mysql",
+    "crud",
+    "turismo"
+  ],
+  "license": "ISC",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "mysql2": "^3.11.0"
+  }
+}
